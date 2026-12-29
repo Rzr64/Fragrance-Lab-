@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Perfumery Lab — v14</title>
+  <title>Perfumery Lab — v14 (Shareable)</title>
   <style>
     /* Default: Nordic Apothecary */
     :root,
@@ -525,10 +525,8 @@
         <option value="amber">Amber Reserve</option>
         <option value="botanical">Botanical Pine</option>
       </select>
-      <button type="button" class="btn btn-ghost btn-sm" id="resyncSheetBtn" onclick="syncRecipesFromSheet({ manual: true })">
-        Resync from Sheet
-      </button>
-      <span class="footnote" id="syncStatus">Dark mode &bull; Offline</span>
+
+      <span class="footnote" id="syncStatus">Local Mode &bull; Shareable</span>
     </div>
   </header>
 
@@ -698,7 +696,7 @@
     <section id="tab-log" class="panel">
       <div class="panel-header">
         <h2>Batch &amp; Maceration Log</h2>
-        <span>Stored in browser localStorage + Google Sheets sync</span>
+        <span>Stored locally in your browser (localStorage)</span>
       </div>
       <div class="section-card">
         <div class="controls">
@@ -777,11 +775,8 @@
   </main>
 
   <script>
-    const SYNC_URL = "https://script.google.com/macros/s/AKfycbzIu2hPXlteHNSWo9krqdiranQkev-9t6Gr7cGceU_dzV2Hz-b53XA2FxKg9ev0iHejLg/exec";
-    if (!SYNC_URL.endsWith("/exec")) {
-      console.warn("SYNC_URL should end with /exec (Web App URL), not /library/...");
-    }
-    const SYNC_TOKEN = "082998100398050524";
+    const SYNC_URL = "";
+    const SYNC_TOKEN = "";
     const BATCH_STORAGE_KEY = "perfumery_lab_batches_v1";
     const NOTES_STORAGE_KEY = "perfumery_lab_notes_v1";
     const FORMULA_CACHE_KEY = "perfumery_lab_formulas_v1";
@@ -1044,94 +1039,18 @@
       renderPrices();
     }
 
-    async function syncRecipesFromSheet({ manual = false } = {}) {
-      const btn = document.getElementById("resyncSheetBtn");
-      try {
-        if (btn) {
-          btn.disabled = true;
-          btn.textContent = "Resyncing...";
-        }
-        setSyncStatus("Syncing recipes...");
-
-        const url = new URL(SYNC_URL);
-        url.searchParams.set("token", SYNC_TOKEN);
-        url.searchParams.set("_ts", String(Date.now()));
-
-        const res = await fetch(url.toString(), { method: "GET", cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-
-        const data = await res.json();
-        if (!data || !data.ok || !data.formulas) {
-          throw new Error((data && data.error) || "Invalid sheet response");
-        }
-
-        const rows = convertSheetFormulasToRows(data.formulas);
-        if (!rows.length) {
-          localStorage.removeItem(FORMULA_CACHE_KEY);
-          throw new Error("No formula rows returned");
-        }
-
-        localStorage.setItem(FORMULA_CACHE_KEY, JSON.stringify({ rows, updatedAt: data.updatedAt }));
-        applyFormulaRows(rows);
-
-        const count = new Set(rows.map(r => r[0])).size;
-        const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        await flushSyncQueue();
-        setSyncStatus(`Synced ${count} recipes at ${stamp}`);
-      } catch (err) {
-        const cached = JSON.parse(localStorage.getItem(FORMULA_CACHE_KEY) || "null");
-        if (cached && Array.isArray(cached.rows) && cached.rows.length) {
-          applyFormulaRows(cached.rows);
-          setSyncStatus(manual ? "Offline — using cached recipes" : "Cached recipes loaded");
-        } else {
-          setSyncStatus(manual ? "Sync failed — using built-in recipes" : "Dark mode • Offline");
-        }
-      } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "Resync from Sheet";
-        }
-      }
+    async function syncRecipesFromSheet() {
+      setSyncStatus("Local Mode • Shareable");
     }
 
-    async function sendBatchSync(batch, deductions = []) {
-      setSyncStatus("Syncing batch...");
-      try {
-        const res = await fetch(SYNC_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ token: SYNC_TOKEN, batch, deductions })
-        });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Sync failed");
-        setSyncStatus("Batch synced to Sheet");
-        return data;
-      } catch (err) {
-        console.warn("Sheet sync failed; kept in localStorage:", err);
-        queuePendingSync({ payload: { token: SYNC_TOKEN, batch, deductions } });
-        setSyncStatus("Offline — queued for sync");
-        return null;
-      }
+    async function sendBatchSync() {
+      setSyncStatus("Saved locally");
+      return { ok: true, local: true };
     }
 
     async function archiveBatchSync(batchId) {
-      setSyncStatus(`Archiving ${batchId}...`);
-      try {
-        const res = await fetch(SYNC_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ token: SYNC_TOKEN, action: "archive_batch", batchId })
-        });
-        const data = await res.json();
-        if (!data.ok) throw new Error(data.error || "Archive failed");
-        const count = data.archive?.deductions?.updated ?? 0;
-        setSyncStatus(`Archived ${batchId} • Deducted ${count} item(s)`);
-        return data;
-      } catch (err) {
-        console.warn("Archive sync failed:", err);
-        setSyncStatus(`Archive error: ${err.message}`);
-        return null;
-      }
+      setSyncStatus(`Archived ${batchId} locally`);
+      return { ok: true, local: true, archive: { archivedAt: new Date().toISOString(), deductions: { updated: 0 } } };
     }
 
     function computeReadyDate(dateStr, steepDays) {
