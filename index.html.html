@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfumery Lab — v14</title>
+  <style>
+    /* Default: Nordic Apothecary */
+    :root,
+    [data-theme="nordic"] {
+      --bg: #0e1116;
+      --sidebar: #11161d;
+      --panel: #151a22;
+      --card: #181e27;
+      --row-alt: #141921;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #e2e8f0;
+      --heading: #f8fafc;
+      --muted: #8b9bb4;
+      --accent: #5b8def;
+      --accent-soft: rgba(91, 141, 239, 0.14);
+      --input-bg: #11161d;
+      --input-border: rgba(91, 141, 239, 0.55);
+      --ok-bg: rgba(34, 197, 94, 0.13);
+      --ok-text: #4ade80;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-text: #fbbf24;
+      --err-bg: rgba(239, 68, 68, 0.15);
+      --err-text: #f87171;
+    }
+
+    /* Atelier Slate — warm graphite + cornflower */
+    [data-theme="atelier"] {
+      --bg: #121418;
+      --sidebar: #16181e;
+      --panel: #17191e;
+      --card: #1e2128;
+      --row-alt: #1a1d24;
+      --border: rgba(180, 190, 210, 0.14);
+      --text: #d8dee9;
+      --heading: #f1f5f9;
+      --muted: #8f98a8;
+      --accent: #7aa2f7;
+      --accent-soft: rgba(122, 162, 247, 0.14);
+      --input-bg: #16181e;
+      --input-border: rgba(122, 162, 247, 0.5);
+      --ok-bg: rgba(158, 206, 106, 0.14);
+      --ok-text: #9ece6a;
+      --warn-bg: rgba(224, 169, 109, 0.16);
+      --warn-text: #e0a96d;
+      --err-bg: rgba(224, 108, 117, 0.16);
+      --err-text: #e06c75;
+    }
+
+    /* Lab Glass — crisp light mode for bench & printing */
+    [data-theme="lab-glass"] {
+      --bg: #f7f8fa;
+      --sidebar: #ffffff;
+      --panel: #ffffff;
+      --card: #f8fafc;
+      --row-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --heading: #0f172a;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --input-bg: #ffffff;
+      --input-border: #94a3b8;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+    }
+
+    /* Current (Classic Dark v11) */
+    [data-theme="classic"] {
+      --bg: #0b0f17;
+      --sidebar: #111827;
+      --panel: #141c2b;
+      --card: #192234;
+      --row-alt: #161f30;
+      --border: #273449;
+      --text: #e5e7eb;
+      --heading: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --input-bg: #1e293b;
+      --input-border: #3b82f6;
+      --ok-bg: rgba(34, 197, 94, 0.14);
+      --ok-text: #4ade80;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-text: #fbbf24;
+      --err-bg: rgba(239, 68, 68, 0.16);
+      --err-text: #f87171;
+    }
+
+    /* Amber Reserve — dark espresso + warm amber/gold */
+    [data-theme="amber"] {
+      --bg: #12100e;
+      --sidebar: #181411;
+      --panel: #1c1713;
+      --card: #221c17;
+      --row-alt: #191511;
+      --border: rgba(217, 179, 130, 0.16);
+      --text: #ede4d8;
+      --heading: #faf5ef;
+      --muted: #a69580;
+      --accent: #d99b43;
+      --accent-soft: rgba(217, 155, 67, 0.14);
+      --input-bg: #15120f;
+      --input-border: rgba(217, 155, 67, 0.5);
+      --ok-bg: rgba(74, 222, 128, 0.12);
+      --ok-text: #4ade80;
+      --warn-bg: rgba(251, 191, 36, 0.15);
+      --warn-text: #fbbf24;
+      --err-bg: rgba(248, 113, 113, 0.15);
+      --err-text: #f87171;
+    }
+
+    /* Botanical Pine — deep forest-slate + sage/eucalyptus */
+    [data-theme="botanical"] {
+      --bg: #0c1210;
+      --sidebar: #101916;
+      --panel: #131d19;
+      --card: #17231e;
+      --row-alt: #111b17;
+      --border: rgba(134, 189, 165, 0.16);
+      --text: #dce8e2;
+      --heading: #f2f8f5;
+      --muted: #849f93;
+      --accent: #52b788;
+      --accent-soft: rgba(82, 183, 136, 0.14);
+      --input-bg: #0e1613;
+      --input-border: rgba(82, 183, 136, 0.5);
+      --ok-bg: rgba(82, 183, 136, 0.16);
+      --ok-text: #74c69d;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-text: #fbbf24;
+      --err-bg: rgba(239, 68, 68, 0.15);
+      --err-text: #f87171;
+    }
+
+    .theme-select {
+      appearance: none;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .theme-select:hover, .theme-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .kpi-value, td.num, th.num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media print {
+      .topbar, aside, .backdrop, .toolbar, .btn, .theme-select, .menu-btn {
+        display: none !important;
+      }
+      body, main, .panel, .card, table {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      main { padding: 0 !important; max-width: 100% !important; }
+      .kpis { border: 1px solid #cbd5e1 !important; }
+      th, td { border-bottom: 1px solid #cbd5e1 !important; color: #000 !important; }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--sidebar);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .menu-btn:hover { border-color: var(--input-border); color: var(--heading); }
+    .topbar-title { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--heading); }
+    .topbar-sub { font-size: 0.78rem; color: var(--muted); }
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65); z-index: 40; }
+    .backdrop.open { display: block; }
+    aside {
+      position: fixed; top: 0; left: 0; width: 270px; max-width: 85vw; height: 100vh; z-index: 50;
+      background: var(--sidebar); border-right: 1px solid var(--border); padding: 20px 16px;
+      display: flex; flex-direction: column; gap: 18px; transform: translateX(-100%);
+      transition: transform 0.2s ease; overflow-y: auto;
+    }
+    aside.open { transform: translateX(0); }
+    .drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 1.05rem; color: var(--heading); }
+    .brand p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
+    .nav-group label {
+      display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px;
+    }
+    .sidebar-meta { font-size: 0.78rem; color: var(--muted); }
+    main {
+      padding: 24px 28px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 { margin: 0; font-size: 1.3rem; color: var(--heading); }
+    .panel-header span { font-size: 0.82rem; color: var(--muted); }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    select, input[type="number"], input[type="text"], input[type="date"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    select:focus, input:focus, textarea:focus { border-color: var(--input-border); }
+    textarea { min-height: 150px; resize: vertical; line-height: 1.55; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .chip {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px 10px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+    }
+    .chip:hover, .chip.active {
+      background: var(--accent-soft); color: var(--accent); border-color: rgba(96, 165, 250, 0.45);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+    .kpi-value { font-size: 1.35rem; font-weight: 700; color: var(--heading); margin-top: 4px; }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .banner {
+      padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 14px; display: none; border: 1px solid;
+    }
+    .banner.warn { display: block; background: var(--warn-bg); color: var(--warn-text); border-color: rgba(245, 158, 11, 0.4); }
+    .banner.err { display: block; background: var(--err-bg); color: var(--err-text); border-color: rgba(239, 68, 68, 0.4); }
+
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+
+    .btn {
+      background: var(--accent); color: #0b0f17; border: none; border-radius: 8px;
+      padding: 9px 15px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 5px 11px; font-size: 0.76rem; }
+    .btn-danger { background: #dc2626; color: #fff; }
+
+    .table-wrap {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; margin-bottom: 20px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 620px; }
+    thead th {
+      background: var(--row-alt); color: var(--muted); text-align: left; padding: 10px 12px;
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody tr:nth-child(even) { background: var(--row-alt); }
+    tbody td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+    tfoot td { padding: 10px 12px; font-weight: 700; background: var(--row-alt); border-top: 1px solid var(--border); color: var(--heading); }
+
+    .topoff-row td { background: rgba(96, 165, 250, 0.08) !important; font-style: italic; color: #bfdbfe; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-soon { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-out { background: var(--err-bg); color: var(--err-text); }
+
+    h3 { margin: 22px 0 10px; font-size: 0.98rem; color: var(--heading); font-weight: 600; }
+    .section-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+    .note-item { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+    .note-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--muted); margin-bottom: 6px; }
+    .ready-row td { background: rgba(34, 197, 94, 0.12) !important; }
+    .backup-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .search-inline { margin-top: 6px; }
+    .footnote { font-size: 0.78rem; color: var(--muted); }
+
+    
+        .sub-tag {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(91, 141, 239, 0.25);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    @media print {
+      .sub-tag { color: #000 !important; background: none !important; border: 1px solid #94a3b8 !important; }
+    }
+
+    .print-header { display: none; }
+    .reorder-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .reorder-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .reorder-card-head h3 { margin: 0; font-size: 1rem; color: var(--heading); }
+    .reorder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .reorder-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+    .reorder-item-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    @media print {
+      .print-header {
+        display: block !important;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+        font-size: 0.88rem;
+        color: #000 !important;
+      }
+      .print-header h2 { margin: 0 0 6px; font-size: 1.2rem; color: #000 !important; }
+      .print-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px 12px;
+      }
+    }
+
+    /* Sleek collapsible formula cards */
+    .formula-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .formula-toolbar input { flex: 1; min-width: 220px; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    .formula-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    .formula-card:hover { border-color: rgba(96, 165, 250, 0.45); }
+
+    .formula-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--heading);
+    }
+    .formula-card summary::-webkit-details-marker { display: none; }
+
+    .formula-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .formula-list {
+      border-top: 1px solid var(--border);
+      padding: 10px 16px 14px;
+      background: var(--panel);
+    }
+    .formula-row {
+      display: grid;
+      grid-template-columns: 1fr 56px auto;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .formula-row:last-child { border-bottom: none; }
+    .formula-row .pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 600; }
+    .formula-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <div>
+        <h1 class="topbar-title">Perfumery Lab</h1>
+        <div class="topbar-sub" id="activeSectionLabel">Calculator</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <select id="themeSelect" class="theme-select" aria-label="Theme">
+        <option value="nordic">Nordic Apothecary</option>
+        <option value="atelier">Atelier Slate</option>
+        <option value="lab-glass">Lab Glass (Light)</option>
+        <option value="classic">Current (Classic Dark)</option>
+        <option value="amber">Amber Reserve</option>
+        <option value="botanical">Botanical Pine</option>
+      </select>
+      <button type="button" class="btn btn-ghost btn-sm" id="resyncSheetBtn" onclick="syncRecipesFromSheet({ manual: true })">
+        Resync from Sheet
+      </button>
+      <span class="footnote" id="syncStatus">Dark mode &bull; Offline</span>
+    </div>
+  </header>
+
+  <div class="backdrop" id="drawerBackdrop"></div>
+
+  <aside id="sideDrawer" aria-label="Navigation menu">
+    <div class="drawer-head">
+      <div class="brand">
+        <h1>Perfumery Lab</h1>
+        <p>Select a section below</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="menuClose" aria-label="Close menu">&times;</button>
+    </div>
+
+    <div class="nav-group">
+      <label for="navSelect">Section</label>
+      <select id="navSelect" class="nav-dropdown">
+        <option value="calc">Calculator</option>
+        <option value="inventory">Formulas &amp; Stock</option>
+        <option value="log">Batch Log</option>
+        <option value="prices">Prices &amp; Cost Matrix</option>
+        <option value="notes">Notes</option>
+      </select>
+    </div>
+
+    <div class="sidebar-meta">
+      <span id="fragCountMeta">Formulas loaded</span> &bull; 6 formats<br />
+      Logs, stock &amp; notes saved locally
+      <div class="backup-row">
+        <button type="button" class="btn btn-ghost btn-sm" id="exportAllBtn">Export all data</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="importAllBtn">Import</button>
+        <input type="file" id="importFileInput" accept="application/json,.json" style="display:none;" />
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- CALCULATOR -->
+    <section id="tab-calc" class="panel active">
+      <div class="panel-header">
+        <h2>Batch Calculator</h2>
+        <span>Cumulative scale readings to 0.01 g</span>
+      </div>
+
+      <div class="controls">
+        <div class="field">
+          <label for="fragrance">Fragrance</label>
+          <select id="fragrance"></select>
+          <div class="search-inline">
+            <input type="text" id="fragSearch" placeholder="Search fragrances..." />
+          </div>
+        </div>
+        <div class="field">
+          <label for="bottleSize">Bottle Size (ml)</label>
+          <input type="number" id="bottleSize" value="30" min="1" max="1000" step="0.5" />
+          <div class="chips" id="sizePresets">
+            <button type="button" class="chip" data-ml="3">3 ml</button>
+            <button type="button" class="chip" data-ml="10">10 ml</button>
+            <button type="button" class="chip" data-ml="15">15 ml</button>
+            <button type="button" class="chip active" data-ml="30">30 ml</button>
+            <button type="button" class="chip" data-ml="50">50 ml</button>
+            <button type="button" class="chip" data-ml="100">100 ml</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="format">Format / Carrier</label>
+          <select id="format">
+            <option value="EDP">EDP Spray (Everclear)</option>
+            <option value="MOTHER">Mother Bottle (no carrier)</option>
+            <option value="ROLLON">Body Oil (Rollerball - 10%)</option>
+            <option value="BODYOIL">Body Oil (Full Body - 2%)</option>
+            <option value="SOAP">Soap (Melt &amp; Pour / Liquid - 2%)</option>
+            <option value="LOTION">Lotion (1%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="concentration">Concentration (%)</label>
+          <input type="number" id="concentration" value="20" min="0.5" max="100" step="0.5" />
+          <div class="chips" id="concPresets">
+            <button type="button" class="chip" data-conc="1">1%</button>
+            <button type="button" class="chip" data-conc="2">2%</button>
+            <button type="button" class="chip" data-conc="10">10%</button>
+            <button type="button" class="chip" data-conc="15">15%</button>
+            <button type="button" class="chip active" data-conc="20">20%</button>
+            <button type="button" class="chip" data-conc="25">25%</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="missingBanner" class="banner err"></div>
+      <div id="stockBanner" class="banner warn"></div>
+      <div id="minBatchBanner" class="banner warn"></div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-label">Concentrate</div><div class="kpi-value" id="kpiConc">0.00 g</div><div class="kpi-sub" id="kpiConcSub"></div></div>
+        <div class="kpi"><div class="kpi-label">Carrier</div><div class="kpi-value" id="kpiCarrier">0.00 g</div><div class="kpi-sub" id="kpiCarrierSub"></div></div>
+        <div class="kpi"><div class="kpi-label">Total Batch</div><div class="kpi-value" id="kpiTotal">0.00 g</div><div class="kpi-sub">Concentrate + Carrier</div></div>
+        <div class="kpi"><div class="kpi-label">Batch Cost</div><div class="kpi-value" id="kpiCost">—</div><div class="kpi-sub" id="kpiCostSub">Est. raw materials</div></div>
+        <div class="kpi"><div class="kpi-label">Carrier Top-Off</div><div class="kpi-value" id="kpiTopOff">0.00 g</div><div class="kpi-sub" id="kpiTopOffSub"></div></div>
+        <div class="kpi"><div class="kpi-label">Min Accurate Batch</div><div class="kpi-value" id="kpiMinBatch">0.0 ml</div><div class="kpi-sub" id="kpiMinBatchSub">Scale 0.01 g floor</div></div>
+      </div>
+
+      <div id="ifraBanner" class="banner warn"></div>
+      <div id="printBatchHeader" class="print-header">
+        <h2 id="printFragTitle">Perfumery Lab — Batch Sheet</h2>
+        <div class="print-meta-grid">
+          <div><strong>Date Mixed:</strong> <span id="printDate">—</span></div>
+          <div><strong>Ready Date (+14d):</strong> <span id="printReady">—</span></div>
+          <div><strong>Format:</strong> <span id="printFormat">—</span></div>
+          <div><strong>Bottle Size:</strong> <span id="printSize">—</span></div>
+          <div><strong>Concentration:</strong> <span id="printConc">—</span></div>
+          <div><strong>Est. Raw Cost:</strong> <span id="printCost">—</span></div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <span class="footnote">Weigh ingredients in order using the cumulative column.</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-ghost" id="printBatchBtn" onclick="window.print()">Print Batch Sheet</button><button type="button" class="btn" id="logBatchBtn">+ Log This Batch</button></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>#</th><th>Ingredient</th><th class="num">Formula %</th><th class="num">Target (g)</th><th class="num">Cumulative (g)</th><th>Status</th>
+          </tr></thead>
+          <tbody id="recipeBody"></tbody>
+          <tfoot><tr>
+            <td colspan="2">Total</td>
+            <td class="num" id="footPct">0.0%</td>
+            <td class="num" id="footTarget">0.00</td>
+            <td class="num" id="footCum">0.00</td>
+            <td id="footStatus"></td>
+          </tr></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- FORMULAS & STOCK (COLLAPSIBLE CARD GRID) -->
+    <section id="tab-inventory" class="panel">
+      <div class="panel-header">
+        <h2>Formulas &amp; Stock</h2>
+        <span id="invSummaryMeta">Grouped by fragrance</span>
+      </div>
+
+      <div class="reorder-card" id="reorderQueueSection">
+        <div class="reorder-card-head">
+          <h3>Reorder Queue</h3>
+          <span class="footnote" id="reorderQueueMeta">0 items flagged</span>
+        </div>
+        <div id="reorderQueueList" class="reorder-grid"></div>
+      </div>
+
+      <div class="formula-toolbar">
+        <input type="text" id="invSearch" placeholder="Filter formulas or ingredients..." oninput="renderInventory()" />
+        <div class="chips" style="margin-top:0;" id="invFilterChips">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="In Stock">In Stock</button>
+          <button type="button" class="chip" data-filter="Replace Soon">Replace Soon</button>
+          <button type="button" class="chip" data-filter="Need to Buy">Need to Buy</button>
+        </div>
+      </div>
+
+      <div id="invCardGrid" class="formula-grid"></div>
+    </section>
+
+    <!-- BATCH LOG -->
+    <section id="tab-log" class="panel">
+      <div class="panel-header">
+        <h2>Batch &amp; Maceration Log</h2>
+        <span>Stored in browser localStorage + Google Sheets sync</span>
+      </div>
+      <div class="section-card">
+        <div class="controls">
+          <div class="field"><label for="logFrag">Fragrance</label><select id="logFrag"></select></div>
+          <div class="field"><label for="logFormat">Format</label><input type="text" id="logFormat" value="EDP Spray (Everclear)" /></div>
+          <div class="field"><label for="logSize">Size (ml)</label><input type="number" id="logSize" value="30" step="0.5" /></div>
+          <div class="field"><label for="logConc">Conc (%)</label><input type="number" id="logConc" value="20" step="0.5" /></div>
+          <div class="field"><label for="logDate">Date Mixed</label><input type="date" id="logDate" /></div>
+          <div class="field"><label for="logSteep">Steep (Days)</label><input type="number" id="logSteep" value="14" min="1" /></div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="logNotes">Tasting Notes</label>
+          <input type="text" id="logNotes" placeholder="Day 1 / Day 7 / Day 14 observations..." />
+        </div>
+        <button type="button" class="btn" id="addLogBtn">Save Batch</button>
+      </div>
+
+      <div class="table-wrap">
+        <table><thead><tr>
+          <th>ID</th><th>Date</th><th>Fragrance</th><th>Format</th><th class="num">ml</th><th class="num">Conc %</th><th>Ready</th><th>Countdown</th><th>Status</th><th>Notes</th><th></th>
+        </tr></thead><tbody id="logBody"></tbody></table>
+      </div>
+
+      <details class="section-card" style="margin-top:16px;">
+        <summary style="cursor:pointer;font-weight:600;">Archived Batches</summary>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table><thead><tr>
+            <th>ID</th><th>Date</th><th>Fragrance</th><th>Format</th><th class="num">ml</th><th class="num">Conc %</th><th>Status</th><th>Archived At</th><th>Notes</th>
+          </tr></thead><tbody id="archiveBody"></tbody></table>
+        </div>
+      </details>
+    </section>
+
+    <!-- PRICES -->
+    <section id="tab-prices" class="panel">
+      <div class="panel-header">
+        <h2>Prices &amp; Cost Matrix</h2>
+        <span>Packaging estimator</span>
+      </div>
+      <div class="section-card">
+        <div class="controls">
+          <div class="field"><label for="priceFrag">Fragrance</label><select id="priceFrag"></select></div>
+          <div class="field"><label for="pkgBottle">Bottle / Jar ($)</label><input type="number" id="pkgBottle" value="2.25" step="0.01" min="0" /></div>
+          <div class="field"><label for="pkgSprayer">Sprayer / Pump ($)</label><input type="number" id="pkgSprayer" value="0.45" step="0.01" min="0" /></div>
+          <div class="field"><label for="pkgLabel">Label ($)</label><input type="number" id="pkgLabel" value="0.35" step="0.01" min="0" /></div>
+        </div>
+        <div class="kpis" style="margin-bottom:0;">
+          <div class="kpi"><div class="kpi-label">Packaging</div><div class="kpi-value" id="pPkg">$0.00</div></div>
+          <div class="kpi"><div class="kpi-label">Ingredients</div><div class="kpi-value" id="pCount">0</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section id="tab-notes" class="panel">
+      <div class="panel-header">
+        <h2>Lab Notes</h2>
+        <span>Scratchpad &amp; saved entries (localStorage)</span>
+      </div>
+      <div class="section-card">
+        <div class="controls">
+          <div class="field"><label for="noteTitle">Title / Tag</label><input type="text" id="noteTitle" placeholder="e.g. Aventus test batch, Supplier check..." /></div>
+          <div class="field"><label for="noteFrag">Linked Fragrance (Optional)</label><select id="noteFrag"><option value="">General</option></select></div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="noteBody">Note</label>
+          <textarea id="noteBody" placeholder="Write formulation tweaks, maceration checks, or order reminders..."></textarea>
+        </div>
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" class="btn" id="saveNoteBtn">Add Note</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearScratchBtn">Clear Draft</button>
+        </div>
+      </div>
+      <div id="notesList"></div>
+    </section>
+  </main>
+
+  <script>
+    const SYNC_URL = "https://script.google.com/macros/s/AKfycbzIu2hPXlteHNSWo9krqdiranQkev-9t6Gr7cGceU_dzV2Hz-b53XA2FxKg9ev0iHejLg/exec";
+    if (!SYNC_URL.endsWith("/exec")) {
+      console.warn("SYNC_URL should end with /exec (Web App URL), not /library/...");
+    }
+    const SYNC_TOKEN = "082998100398050524";
+    const BATCH_STORAGE_KEY = "perfumery_lab_batches_v1";
+    const NOTES_STORAGE_KEY = "perfumery_lab_notes_v1";
+    const FORMULA_CACHE_KEY = "perfumery_lab_formulas_v1";
+    const SYNC_QUEUE_KEY = "perfumery_lab_sync_queue_v1";
+
+    // Optional fallback estimates ($/g) for live Batch Cost KPI before sheet cost data is synced
+    const COST_PER_GRAM_FALLBACK = {};
+    const IFRA_MAX_FALLBACK = {
+      "Birch Tar Oil (1% Stock)": 0.1,
+      "Veramoss (10% Stock)": 0.5,
+      "Bergamot Reggio": 4.0,
+      "Lemon Oil, California": 2.0,
+      "Grapefruit Oil, White": 4.0
+    };
+
+    // Optional Alias / Substitute mapping (Original Recipe Name -> Display Name / Substitute on bench)
+    // Automatically updated when synced from Google Sheet if `substitute` or `displayName` is provided in JSON.
+    let SUBSTITUTE_MAP = {
+      "Alpha-Isomethyl Ionone": "Methyl Ionone Alpha Extra"
+    };
+    const SUB_CACHE_KEY = "perfumery_lab_subs_v1";
+    try {
+      const savedSubs = JSON.parse(localStorage.getItem(SUB_CACHE_KEY) || "null");
+      if (savedSubs && typeof savedSubs === "object") {
+        SUBSTITUTE_MAP = { ...SUBSTITUTE_MAP, ...savedSubs };
+      }
+    } catch (_) {}
+
+    function getSubstituteFor(name) {
+      if (!name) return "";
+      return SUBSTITUTE_MAP[name] || "";
+    }
+
+    function formatIngredientHtml(name, substituteOverride = "") {
+      const sub = substituteOverride || getSubstituteFor(name);
+      if (sub && sub !== name) {
+        return `${escapeHtml(name)} <span class="sub-tag">&rarr; using ${escapeHtml(sub)}</span>`;
+      }
+      return escapeHtml(name);
+    }
+
+    function queuePendingSync(entry) {
+      try {
+        const q = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || "[]");
+        q.push({ ...entry, queuedAt: new Date().toISOString() });
+        localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(q));
+      } catch (_) {}
+    }
+
+    async function flushSyncQueue() {
+      let q = [];
+      try { q = JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || "[]"); } catch (_) { return; }
+      if (!q.length) return;
+      const remaining = [];
+      for (const item of q) {
+        try {
+          const res = await fetch(SYNC_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(item.payload)
+          });
+          const data = await res.json();
+          if (!data || !data.ok) remaining.push(item);
+        } catch (_) {
+          remaining.push(item);
+        }
+      }
+      localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(remaining));
+    }
+
+    let invStatusFilter = "all";
+
+    let FORMULA_DATA = [
+      ["Bleu de Chanel", "Iso E Super™", 26.0, "In Stock"],
+      ["Bleu de Chanel", "Hedione®", 16.0, "In Stock"],
+      ["Bleu de Chanel", "Ambrofix™ (10% Stock)", 10.0, "Replace Soon"],
+      ["Bleu de Chanel", "Galaxolide®", 8.0, "In Stock"],
+      ["Bleu de Chanel", "Bergamot Reggio", 7.0, "Replace Soon"],
+      ["Bleu de Chanel", "Magnificent Mandarin", 3.0, "Replace Soon"],
+      ["Bleu de Chanel", "Dihydromyrcenol", 5.0, "Replace Soon"],
+      ["Bleu de Chanel", "Grapefruit Oil, White", 8.0, "Replace Soon"],
+      ["Bleu de Chanel", "Pink Pepper CO2", 3.0, "Replace Soon"],
+      ["Bleu de Chanel", "Ginger Oil Fresh, Madagascar", 3.0, "Replace Soon"],
+      ["Bleu de Chanel", "Cedarwood \"Superior\" Oil, Virginia", 4.0, "Replace Soon"],
+      ["Bleu de Chanel", "Patchouli Dark PA30", 2.0, "Replace Soon"],
+      ["Bleu de Chanel", "Vetiver Oil, Java", 2.0, "Replace Soon"],
+      ["Bleu de Chanel", "Labdanum Resinoid (10% Stock)", 1.0, "Replace Soon"],
+      ["Bleu de Chanel", "Veramoss (10% Stock)", 2.0, "Replace Soon"],
+      ["Dior Sauvage", "Iso E Super™", 20.0, "In Stock"],
+      ["Dior Sauvage", "Hedione®", 14.0, "In Stock"],
+      ["Dior Sauvage", "Ambrofix™ (10% Stock)", 24.0, "Replace Soon"],
+      ["Dior Sauvage", "Galaxolide®", 8.0, "In Stock"],
+      ["Dior Sauvage", "Bergamot Reggio", 14.0, "Replace Soon"],
+      ["Dior Sauvage", "Dihydromyrcenol", 2.0, "Replace Soon"],
+      ["Dior Sauvage", "Lavender \"Signature\" Oil", 8.0, "Replace Soon"],
+      ["Dior Sauvage", "Pink Pepper CO2", 4.0, "Replace Soon"],
+      ["Dior Sauvage", "Ginger Oil Fresh, Madagascar", 1.0, "Replace Soon"],
+      ["Dior Sauvage", "Cedarwood \"Superior\" Oil, Virginia", 2.0, "Replace Soon"],
+      ["Dior Sauvage", "Patchouli Dark PA30", 2.0, "Replace Soon"],
+      ["Dior Sauvage", "Vetiver Oil, Java", 1.0, "Replace Soon"],
+      ["Creed Aventus", "Iso E Super™", 24.0, "In Stock"],
+      ["Creed Aventus", "Hedione®", 14.0, "In Stock"],
+      ["Creed Aventus", "Ambrofix™ (10% Stock)", 16.0, "Replace Soon"],
+      ["Creed Aventus", "Galaxolide®", 8.0, "In Stock"],
+      ["Creed Aventus", "Bergamot Reggio", 12.0, "Replace Soon"],
+      ["Creed Aventus", "Pink Pepper CO2", 1.0, "Replace Soon"],
+      ["Creed Aventus", "Cedarwood \"Superior\" Oil, Virginia", 2.0, "Replace Soon"],
+      ["Creed Aventus", "Patchouli Dark PA30", 5.0, "Replace Soon"],
+      ["Creed Aventus", "Vetiver Oil, Java", 2.0, "Replace Soon"],
+      ["Creed Aventus", "Labdanum Resinoid (10% Stock)", 2.0, "Replace Soon"],
+      ["Creed Aventus", "Birch Tar Oil (1% Stock)", 2.0, "Replace Soon"],
+      ["Creed Aventus", "Allyl Amyl Glycolate (5% DPG)", 4.0, "Replace Soon"],
+      ["Creed Aventus", "Manzanate", 4.0, "Replace Soon"],
+      ["Creed Aventus", "Veramoss (10% Stock)", 4.0, "Replace Soon"],
+      ["YSL Libre", "Iso E Super™", 16.0, "In Stock"],
+      ["YSL Libre", "Hedione®", 20.0, "In Stock"],
+      ["YSL Libre", "Ambrofix™ (10% Stock)", 4.0, "Replace Soon"],
+      ["YSL Libre", "Galaxolide®", 14.0, "In Stock"],
+      ["YSL Libre", "Bergamot Reggio", 4.0, "Replace Soon"],
+      ["YSL Libre", "Magnificent Mandarin", 4.0, "Replace Soon"],
+      ["YSL Libre", "Lavender \"Signature\" Oil", 14.0, "Replace Soon"],
+      ["YSL Libre", "Cedarwood \"Superior\" Oil, Virginia", 2.0, "Replace Soon"],
+      ["YSL Libre", "Patchouli Dark PA30", 2.0, "Replace Soon"],
+      ["YSL Libre", "Orange Blossom Supreme", 10.0, "Replace Soon"],
+      ["YSL Libre", "Ethyl Vanillin (10% Stock)", 8.0, "Replace Soon"],
+      ["YSL Libre", "Coumarin (10% Stock)", 2.0, "Replace Soon"],
+      ["JB Someday", "Iso E Super™", 12.0, "In Stock"],
+      ["JB Someday", "Hedione®", 16.0, "In Stock"],
+      ["JB Someday", "Ambrofix™ (10% Stock)", 4.0, "Replace Soon"],
+      ["JB Someday", "Galaxolide®", 18.0, "In Stock"],
+      ["JB Someday", "Bergamot Reggio", 3.0, "Replace Soon"],
+      ["JB Someday", "Magnificent Mandarin", 3.0, "Replace Soon"],
+      ["JB Someday", "Cedarwood \"Superior\" Oil, Virginia", 2.0, "Replace Soon"],
+      ["JB Someday", "Patchouli Dark PA30", 2.0, "Replace Soon"],
+      ["JB Someday", "Manzanate", 6.0, "Replace Soon"],
+      ["JB Someday", "Orange Blossom Supreme", 6.0, "Replace Soon"],
+      ["JB Someday", "Ethyl Vanillin (10% Stock)", 14.0, "Replace Soon"],
+      ["JB Someday", "Coumarin (10% Stock)", 4.0, "Replace Soon"],
+      ["JB Someday", "Raspberry Ketone", 10.0, "Replace Soon"],
+      ["eos Vanilla Cashmere", "Iso E Super™", 15.0, "In Stock"],
+      ["eos Vanilla Cashmere", "Ambrofix™ (10% Stock)", 2.0, "Replace Soon"],
+      ["eos Vanilla Cashmere", "Galaxolide®", 34.0, "In Stock"],
+      ["eos Vanilla Cashmere", "Ethyl Vanillin (10% Stock)", 35.0, "Replace Soon"],
+      ["eos Vanilla Cashmere", "Ethyl Maltol (10% Stock)", 8.0, "Replace Soon"],
+      ["eos Vanilla Cashmere", "Coumarin (10% Stock)", 6.0, "Replace Soon"],
+      ["Midnight Blue Citrus", "Bergamot Reggio", 18.0, "Replace Soon"],
+      ["Midnight Blue Citrus", "Lemon Oil, California", 15.0, "Need to Buy"],
+      ["Midnight Blue Citrus", "Tangerine Oil", 12.0, "Need to Buy"],
+      ["Midnight Blue Citrus", "Mango Accord / Aldehyde C-14", 10.0, "Need to Buy"],
+      ["Midnight Blue Citrus", "Hedione®", 15.0, "In Stock"],
+      ["Midnight Blue Citrus", "Linalool", 8.0, "Need to Buy"],
+      ["Midnight Blue Citrus", "Dihydromyrcenol", 8.0, "Replace Soon"],
+      ["Midnight Blue Citrus", "Iso E Super™", 10.0, "In Stock"],
+      ["Midnight Blue Citrus", "Galaxolide®", 4.0, "In Stock"],
+      ["Burberry Goddess", "Ethyl Vanillin (10% Stock)", 26.0, "Replace Soon"],
+      ["Burberry Goddess", "Iso E Super™", 20.0, "In Stock"],
+      ["Burberry Goddess", "Lavender \"Signature\" Oil", 14.0, "Replace Soon"],
+      ["Burberry Goddess", "Ambrofix™ (10% Stock)", 12.0, "Replace Soon"],
+      ["Burberry Goddess", "Galaxolide®", 10.0, "In Stock"],
+      ["Burberry Goddess", "Coumarin (10% Stock)", 6.0, "Replace Soon"],
+      ["Burberry Goddess", "Ginger Oil Fresh, Madagascar", 5.0, "Replace Soon"],
+      ["Burberry Goddess", "Hedione®", 5.0, "In Stock"],
+      ["Burberry Goddess", "Cedarwood \"Superior\" Oil, Virginia", 2.0, "Replace Soon"],
+      ["Prada Paradigme", "Iso E Super™", 24.5, "In Stock"],
+      ["Prada Paradigme", "Hedione®", 15.0, "In Stock"],
+      ["Prada Paradigme", "Bergamot Reggio", 12.5, "Replace Soon"],
+      ["Prada Paradigme", "Galaxolide®", 11.5, "In Stock"],
+      ["Prada Paradigme", "Benzoin Siam Resinoid (50%)", 7.5, "Need to Buy"],
+      ["Prada Paradigme", "Ambrofix™ (10% Stock)", 6.0, "Replace Soon"],
+      ["Prada Paradigme", "Geranium Bourbon EO", 6.0, "Need to Buy"],
+      ["Prada Paradigme", "Peru Balsam EO / Resinoid (50%)", 5.0, "Need to Buy"],
+      ["Prada Paradigme", "Guaiac Wood EO (Paraguay)", 4.0, "Need to Buy"],
+      ["Prada Paradigme", "Methyl Ionone Alpha Extra", 2.0, "Need to Buy"],
+      ["Prada Paradigme", "Coumarin (10% Stock)", 2.0, "Replace Soon"],
+      ["Prada Paradigme", "Ethyl Vanillin (10% Stock)", 1.5, "Replace Soon"],
+      ["Prada Paradigme", "Lavender \"Signature\" Oil", 1.2, "Replace Soon"],
+      ["Prada Paradigme", "Amber Xtreme™ (10% Stock)", 0.8, "Need to Buy"],
+      ["Prada Paradigme", "Pink Pepper CO2", 0.5, "Replace Soon"],
+      ["Baccarat Rouge 540", "Ambrofix™ (10% Stock)", 28.0, "Replace Soon"],
+      ["Baccarat Rouge 540", "Hedione®", 26.0, "In Stock"],
+      ["Baccarat Rouge 540", "Ethyl Maltol (10% Stock)", 16.0, "Replace Soon"],
+      ["Baccarat Rouge 540", "Veramoss (10% Stock)", 11.0, "Replace Soon"],
+      ["Baccarat Rouge 540", "Iso E Super™", 8.0, "In Stock"],
+      ["Baccarat Rouge 540", "Cedarwood \"Superior\" Oil, Virginia", 5.0, "Replace Soon"]
+    ];
+
+    const FORMAT_CONFIG = {
+      EDP: { label: "EDP Spray (Everclear)", density: 0.79, carrierShare: null },
+      MOTHER: { label: "Mother Bottle (no carrier)", density: 1.0, carrierShare: 0 },
+      ROLLON: { label: "Body Oil (Rollerball - 10%)", density: 0.95, carrierShare: 0.9 },
+      BODYOIL: { label: "Body Oil (Full Body - 2%)", density: 0.95, carrierShare: 0.98 },
+      SOAP: { label: "Soap (Melt & Pour / Liquid - 2%)", density: 1.0, carrierShare: 0.98 },
+      LOTION: { label: "Lotion (1%)", density: 1.0, carrierShare: 0.99 }
+    };
+
+    const escapeHtml = (str) => String(str ?? "").replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+
+    const statusBadge = (status) => {
+      const s = String(status || "");
+      if (s === "In Stock") return `<span class="badge badge-ok">${escapeHtml(s)}</span>`;
+      if (s === "Replace Soon") return `<span class="badge badge-soon">${escapeHtml(s)}</span>`;
+      return `<span class="badge badge-out">${escapeHtml(s || "Need to Buy")}</span>`;
+    };
+
+    const setSyncStatus = (text) => {
+      const el = document.getElementById("syncStatus");
+      if (el) el.textContent = text;
+    };
+
+    const getFragrances = (filter = "") => {
+      const q = filter.trim().toLowerCase();
+      const all = [...new Set(FORMULA_DATA.map(r => r[0]))];
+      return q ? all.filter(name => name.toLowerCase().includes(q)) : all;
+    };
+
+    function convertSheetFormulasToRows(formulasObj) {
+      const rows = [];
+      const syncedSubs = {};
+      for (const [frag, data] of Object.entries(formulasObj || {})) {
+        const ings = Array.isArray(data.ingredients) ? data.ingredients : [];
+        for (const ing of ings) {
+          if (!ing || !ing.name) continue;
+          const sub = String(ing.substitute || ing.displayName || ing.alias || "").trim();
+          if (sub && sub !== ing.name) {
+            syncedSubs[ing.name] = sub;
+          }
+          rows.push([
+            frag,
+            ing.name,
+            Number(ing.pct) || 0,
+            ing.role || ing.status || "In Stock",
+            sub
+          ]);
+        }
+      }
+      if (Object.keys(syncedSubs).length) {
+        SUBSTITUTE_MAP = { ...SUBSTITUTE_MAP, ...syncedSubs };
+        try { localStorage.setItem(SUB_CACHE_KEY, JSON.stringify(SUBSTITUTE_MAP)); } catch (_) {}
+      }
+      return rows;
+    }
+
+    function applyFormulaRows(rows) {
+      if (!Array.isArray(rows) || !rows.length) {
+        if (Array.isArray(FORMULA_DATA) && FORMULA_DATA.length) {
+          populateFragranceSelects(document.getElementById("fragSearch")?.value || "");
+          renderCalculator();
+          renderInventory();
+          renderPrices();
+        }
+        return;
+      }
+      FORMULA_DATA = rows;
+      const searchVal = document.getElementById("fragSearch")?.value || "";
+      populateFragranceSelects(searchVal);
+      renderCalculator();
+      renderInventory();
+      renderPrices();
+    }
+
+    async function syncRecipesFromSheet({ manual = false } = {}) {
+      const btn = document.getElementById("resyncSheetBtn");
+      try {
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "Resyncing...";
+        }
+        setSyncStatus("Syncing recipes...");
+
+        const url = new URL(SYNC_URL);
+        url.searchParams.set("token", SYNC_TOKEN);
+        url.searchParams.set("_ts", String(Date.now()));
+
+        const res = await fetch(url.toString(), { method: "GET", cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const data = await res.json();
+        if (!data || !data.ok || !data.formulas) {
+          throw new Error((data && data.error) || "Invalid sheet response");
+        }
+
+        const rows = convertSheetFormulasToRows(data.formulas);
+        if (!rows.length) {
+          localStorage.removeItem(FORMULA_CACHE_KEY);
+          throw new Error("No formula rows returned");
+        }
+
+        localStorage.setItem(FORMULA_CACHE_KEY, JSON.stringify({ rows, updatedAt: data.updatedAt }));
+        applyFormulaRows(rows);
+
+        const count = new Set(rows.map(r => r[0])).size;
+        const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        await flushSyncQueue();
+        setSyncStatus(`Synced ${count} recipes at ${stamp}`);
+      } catch (err) {
+        const cached = JSON.parse(localStorage.getItem(FORMULA_CACHE_KEY) || "null");
+        if (cached && Array.isArray(cached.rows) && cached.rows.length) {
+          applyFormulaRows(cached.rows);
+          setSyncStatus(manual ? "Offline — using cached recipes" : "Cached recipes loaded");
+        } else {
+          setSyncStatus(manual ? "Sync failed — using built-in recipes" : "Dark mode • Offline");
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Resync from Sheet";
+        }
+      }
+    }
+
+    async function sendBatchSync(batch, deductions = []) {
+      setSyncStatus("Syncing batch...");
+      try {
+        const res = await fetch(SYNC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ token: SYNC_TOKEN, batch, deductions })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Sync failed");
+        setSyncStatus("Batch synced to Sheet");
+        return data;
+      } catch (err) {
+        console.warn("Sheet sync failed; kept in localStorage:", err);
+        queuePendingSync({ payload: { token: SYNC_TOKEN, batch, deductions } });
+        setSyncStatus("Offline — queued for sync");
+        return null;
+      }
+    }
+
+    async function archiveBatchSync(batchId) {
+      setSyncStatus(`Archiving ${batchId}...`);
+      try {
+        const res = await fetch(SYNC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ token: SYNC_TOKEN, action: "archive_batch", batchId })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Archive failed");
+        const count = data.archive?.deductions?.updated ?? 0;
+        setSyncStatus(`Archived ${batchId} • Deducted ${count} item(s)`);
+        return data;
+      } catch (err) {
+        console.warn("Archive sync failed:", err);
+        setSyncStatus(`Archive error: ${err.message}`);
+        return null;
+      }
+    }
+
+    function computeReadyDate(dateStr, steepDays) {
+      const base = dateStr ? new Date(dateStr + "T00:00:00") : new Date();
+      base.setDate(base.getDate() + (Number(steepDays) || 14));
+      return base.toISOString().slice(0, 10);
+    }
+
+    function computeCountdown(readyDateStr) {
+      if (!readyDateStr) return "—";
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const ready = new Date(readyDateStr + "T00:00:00");
+      const diff = Math.round((ready - today) / 86400000);
+      if (diff <= 0) return "Ready!";
+      return `${diff}d left`;
+    }
+
+    function populateFragranceSelects(filter = "") {
+      const names = getFragrances(filter);
+      const allNames = getFragrances();
+      const countEl = document.getElementById("fragCountMeta");
+      if (countEl) countEl.textContent = `${allNames.length} fragrances`;
+
+      ["fragrance", "logFrag", "priceFrag"].forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        const prev = sel.value;
+        const source = id === "fragrance" ? (names.length ? names : allNames) : allNames;
+        sel.innerHTML = source.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+        if (prev && source.includes(prev)) sel.value = prev;
+      });
+
+      const noteSel = document.getElementById("noteFrag");
+      if (noteSel) {
+        const prev = noteSel.value;
+        noteSel.innerHTML = `<option value="">General</option>` + allNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+        if (prev) noteSel.value = prev;
+      }
+    }
+
+    function computeMinAccurateBatchMl(items, totalPct, concPct, fmtKey, density) {
+      const minStepG = 0.01; // 0.01 g analytical scale resolution
+      const minTargetShare = 0.05; // require >= 0.05 g per ingredient for repeatable weighing
+      const safeTotalPct = totalPct > 0 ? totalPct : 100;
+      const concFrac = fmtKey === "MOTHER" ? 1 : Math.max(0.005, concPct / 100);
+      const safeDensity = density > 0 ? density : 0.79;
+
+      let requiredConcG = 0;
+      let limitingIngredient = null;
+
+      for (const r of items) {
+        const pct = Number(r[2]) || 0;
+        if (pct <= 0) continue;
+        const share = pct / safeTotalPct;
+        const neededConcG = minTargetShare / share;
+        if (neededConcG > requiredConcG) {
+          requiredConcG = neededConcG;
+          limitingIngredient = { name: r[1], pct };
+        }
+      }
+
+      const requiredTotalG = requiredConcG / concFrac;
+      const minMl = requiredTotalG / safeDensity;
+      const roundedMl = Math.max(0.5, Math.ceil(minMl * 2) / 2);
+
+      return {
+        minMl: roundedMl,
+        rawMl: minMl,
+        limitingIngredient,
+        minStepG
+      };
+    }
+
+    function renderCalculator() {
+      const frag = document.getElementById("fragrance")?.value || "";
+      const ml = Math.max(0.5, Number(document.getElementById("bottleSize")?.value || 30));
+      const fmtKey = document.getElementById("format")?.value || "EDP";
+      const concPct = Math.max(0.5, Math.min(100, Number(document.getElementById("concentration")?.value || 20)));
+      const fmt = FORMAT_CONFIG[fmtKey] || FORMAT_CONFIG.EDP;
+
+      const items = FORMULA_DATA.filter(r => r[0] === frag);
+      const totalPct = items.reduce((a, r) => a + (Number(r[2]) || 0), 0);
+
+      const totalBatchG = ml * fmt.density;
+      const concG = fmtKey === "MOTHER" ? totalBatchG : totalBatchG * (concPct / 100);
+      const carrierG = fmtKey === "MOTHER" ? 0 : Math.max(0, totalBatchG - concG);
+
+      document.getElementById("kpiConc").textContent = `${concG.toFixed(2)} g`;
+      document.getElementById("kpiConcSub").textContent = `${concPct.toFixed(1)}% of batch`;
+      document.getElementById("kpiCarrier").textContent = `${carrierG.toFixed(2)} g`;
+      document.getElementById("kpiCarrierSub").textContent = fmtKey === "MOTHER" ? "No carrier" : fmt.label;
+      document.getElementById("kpiTotal").textContent = `${totalBatchG.toFixed(2)} g`;
+      document.getElementById("kpiTopOff").textContent = `${carrierG.toFixed(2)} g`;
+      document.getElementById("kpiTopOffSub").textContent = fmtKey === "MOTHER" ? "Pure concentrate" : "Top off to final weight";
+
+      const missing = items.filter(r => r[3] === "Need to Buy");
+      const soon = items.filter(r => r[3] === "Replace Soon");
+      const missBanner = document.getElementById("missingBanner");
+      const stockBanner = document.getElementById("stockBanner");
+
+      if (missing.length) {
+        missBanner.textContent = `Missing ${missing.length} material(s): ${missing.map(m => m[1]).join(", ")}`;
+        missBanner.className = "banner err";
+      } else {
+        missBanner.className = "banner";
+      }
+
+      if (soon.length) {
+        stockBanner.textContent = `Low / replace soon (${soon.length}): ${soon.map(m => m[1]).join(", ")}`;
+        stockBanner.className = "banner warn";
+      } else {
+        stockBanner.className = "banner";
+      }
+
+      let cum = 0;
+      const tbody = document.getElementById("recipeBody");
+      const rowsHtml = items.map((r, i) => {
+        const pct = Number(r[2]) || 0;
+        const target = concG * (pct / (totalPct || 100));
+        cum += target;
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${formatIngredientHtml(r[1], r[4] || '')}</td>
+            <td class="num">${pct.toFixed(1)}%</td>
+            <td class="num">${target.toFixed(2)}</td>
+            <td class="num">${cum.toFixed(2)}</td>
+            <td>${statusBadge(r[3])}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const topOffRow = fmtKey === "MOTHER" ? "" : `
+        <tr class="topoff-row">
+          <td>+</td>
+          <td>Carrier Top-Off (${escapeHtml(fmt.label)})</td>
+          <td class="num">—</td>
+          <td class="num">${carrierG.toFixed(2)}</td>
+          <td class="num">${(cum + carrierG).toFixed(2)}</td>
+          <td>—</td>
+        </tr>
+      `;
+
+      tbody.innerHTML = rowsHtml + topOffRow;
+      document.getElementById("footPct").textContent = `${totalPct.toFixed(1)}%`;
+      document.getElementById("footTarget").textContent = (cum + carrierG).toFixed(2);
+      document.getElementById("footCum").textContent = (cum + carrierG).toFixed(2);
+      document.getElementById("footStatus").textContent = Math.abs(totalPct - 100) <= 0.1 ? "OK" : "Check %";
+
+      const minInfo = computeMinAccurateBatchMl(items, totalPct, concPct, fmtKey, fmt.density);
+      const minEl = document.getElementById("kpiMinBatch");
+      const minSubEl = document.getElementById("kpiMinBatchSub");
+      const minBanner = document.getElementById("minBatchBanner");
+
+      if (minEl) minEl.textContent = `${minInfo.minMl.toFixed(1)} ml`;
+      if (minSubEl) {
+        minSubEl.textContent = minInfo.limitingIngredient
+          ? `Floor via ${minInfo.limitingIngredient.name} (${minInfo.limitingIngredient.pct.toFixed(1)}%)`
+          : "Scale 0.01 g floor";
+      }
+
+      // Live Batch Cost KPI
+      const costEl = document.getElementById("kpiCost");
+      const costSubEl = document.getElementById("kpiCostSub");
+      let estCost = 0;
+      let pricedCount = 0;
+      for (const r of items) {
+        const unitCost = Number(COST_PER_GRAM_FALLBACK[r[1]] || 0);
+        if (unitCost > 0) {
+          const pct = Number(r[2]) || 0;
+          estCost += concG * (pct / (totalPct || 100)) * unitCost;
+          pricedCount++;
+        }
+      }
+      const costLabel = pricedCount > 0 ? `$${estCost.toFixed(2)}` : "—";
+      if (costEl) costEl.textContent = costLabel;
+      if (costSubEl) {
+        costSubEl.textContent = pricedCount > 0
+          ? `${pricedCount}/${items.length} materials priced`
+          : "Add $/g in Sheet to estimate";
+      }
+
+      // IFRA max-use warning banner (checks finished product % against fallback/synced limits)
+      const ifraBanner = document.getElementById("ifraBanner");
+      if (ifraBanner) {
+        const concFracFinished = fmtKey === "MOTHER" ? 1 : (concPct / 100);
+        const flagged = [];
+        for (const r of items) {
+          const limit = IFRA_MAX_FALLBACK[r[1]];
+          if (limit != null) {
+            const pctInFinished = (Number(r[2]) || 0) * concFracFinished;
+            if (pctInFinished > limit) {
+              flagged.push(`${r[1]} (${pctInFinished.toFixed(2)}% > ${limit}%)`);
+            }
+          }
+        }
+        if (flagged.length) {
+          ifraBanner.textContent = `IFRA check — review restricted material(s) at ${concPct.toFixed(1)}%: ${flagged.join(", ")}`;
+          ifraBanner.className = "banner warn";
+        } else {
+          ifraBanner.className = "banner";
+          ifraBanner.textContent = "";
+        }
+      }
+
+      // Update print-only bench header
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt("printFragTitle", frag ? `Perfumery Lab — ${frag}` : "Perfumery Lab — Batch Sheet");
+      setTxt("printDate", todayIso);
+      setTxt("printReady", computeReadyDate(todayIso, 14));
+      setTxt("printFormat", fmt.label);
+      setTxt("printSize", `${ml.toFixed(1)} ml (${totalBatchG.toFixed(2)} g)`);
+      setTxt("printConc", `${concPct.toFixed(1)}%`);
+      setTxt("printCost", costLabel);
+
+      if (minBanner) {
+        if (items.length && ml < minInfo.minMl) {
+          const limText = minInfo.limitingIngredient
+            ? ` — smallest ingredient ${minInfo.limitingIngredient.name} (${minInfo.limitingIngredient.pct.toFixed(1)}%) is below 0.05 g`
+            : "";
+          minBanner.textContent = `Below minimal accurate batch size (${minInfo.minMl.toFixed(1)} ml recommended vs ${ml.toFixed(1)} ml selected${limText}).`;
+          minBanner.className = "banner warn";
+        } else {
+          minBanner.className = "banner";
+          minBanner.textContent = "";
+        }
+      }
+    }
+
+    function renderInventory() {
+      const grid = document.getElementById("invCardGrid");
+      const meta = document.getElementById("invSummaryMeta");
+      if (!grid) return;
+
+      const q = (document.getElementById("invSearch")?.value || "").trim().toLowerCase();
+
+      const grouped = new Map();
+      for (const [frag, ing, pct, status, rowSub] of FORMULA_DATA) {
+        if (!grouped.has(frag)) grouped.set(frag, []);
+        grouped.get(frag).push({ ing, pct: Number(pct) || 0, status: status || "In Stock", sub: rowSub });
+      }
+
+      let shownCount = 0;
+      const cards = [];
+
+      for (const [frag, items] of grouped.entries()) {
+        const filtered = items.filter(it => {
+          const matchStatus = invStatusFilter === "all" || it.status === invStatusFilter;
+          const matchQuery = !q || frag.toLowerCase().includes(q) || it.ing.toLowerCase().includes(q);
+          return matchStatus && matchQuery;
+        });
+        if (!filtered.length) continue;
+
+        shownCount++;
+        const totalPct = items.reduce((a, b) => a + b.pct, 0);
+        const missing = items.filter(i => i.status === "Need to Buy").length;
+        const soon = items.filter(i => i.status === "Replace Soon").length;
+
+        const pill = missing
+          ? `<span class="badge badge-out">${missing} missing</span>`
+          : soon
+            ? `<span class="badge badge-soon">${soon} low</span>`
+            : `<span class="badge badge-ok">Ready</span>`;
+
+        const rowsHtml = filtered
+          .sort((a, b) => b.pct - a.pct)
+          .map(it => `
+            <div class="formula-row">
+              <span>${formatIngredientHtml(it.ing, it.sub || '')}</span>
+              <span class="pct">${it.pct.toFixed(1)}%</span>
+              ${statusBadge(it.status)}
+            </div>
+          `).join("");
+
+        cards.push(`
+          <details class="formula-card">
+            <summary>
+              <span>${escapeHtml(frag)}</span>
+              <span class="formula-meta">${items.length} items ${pill}</span>
+            </summary>
+            <div class="formula-list">${rowsHtml}</div>
+            <div class="formula-card-footer">
+              <span class="footnote">Total: ${totalPct.toFixed(1)}%</span>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="loadFragInCalc('${escapeHtml(frag).replace(/'/g, "\\'")}')">
+                Open in Calculator →
+              </button>
+            </div>
+          </details>
+        `);
+      }
+
+      grid.innerHTML = cards.length
+        ? cards.join("")
+        : `<p class="footnote">No formulas match that filter.</p>`;
+
+      // Populate Reorder Queue (Need to Buy / Replace Soon across all formulas)
+      const rqList = document.getElementById("reorderQueueList");
+      const rqMeta = document.getElementById("reorderQueueMeta");
+      if (rqList) {
+        const reorderMap = new Map();
+        for (const [fName, ingName, , st] of FORMULA_DATA) {
+          if (st !== "Need to Buy" && st !== "Replace Soon") continue;
+          if (!reorderMap.has(ingName)) {
+            reorderMap.set(ingName, { name: ingName, status: st, formulas: new Set() });
+          }
+          const entry = reorderMap.get(ingName);
+          if (st === "Need to Buy") entry.status = "Need to Buy";
+          entry.formulas.add(fName);
+        }
+        const rqItems = [...reorderMap.values()].sort((a, b) => {
+          if (a.status !== b.status) return a.status === "Need to Buy" ? -1 : 1;
+          return a.name.localeCompare(b.name);
+        });
+        if (rqMeta) rqMeta.textContent = `${rqItems.length} item${rqItems.length === 1 ? "" : "s"} flagged`;
+        rqList.innerHTML = rqItems.length
+          ? rqItems.map(it => `
+              <div class="reorder-item">
+                <div>
+                  <strong>${escapeHtml(it.name)}</strong>
+                  <div class="reorder-item-sub">Used in ${it.formulas.size} formula${it.formulas.size === 1 ? "" : "s"}</div>
+                </div>
+                ${statusBadge(it.status)}
+              </div>
+            `).join("")
+          : `<span class="footnote">All materials are currently In Stock.</span>`;
+      }
+
+      if (meta) meta.textContent = `${shownCount} formula${shownCount === 1 ? "" : "s"} shown`;
+
+      // Keep only one formula card expanded at a time (accordion behavior)
+      grid.querySelectorAll("details.formula-card").forEach(card => {
+        card.addEventListener("toggle", () => {
+          if (card.open) {
+            grid.querySelectorAll("details.formula-card[open]").forEach(other => {
+              if (other !== card) other.open = false;
+            });
+          }
+        });
+      });
+    }
+
+    function loadFragInCalc(fragName) {
+      const sel = document.getElementById("fragrance");
+      if (sel) {
+        sel.value = fragName;
+        renderCalculator();
+      }
+      const nav = document.getElementById("navSelect");
+      if (nav) {
+        nav.value = "calc";
+        nav.dispatchEvent(new Event("change"));
+      }
+    }
+
+    function renderBatchTable() {
+      const batches = JSON.parse(localStorage.getItem(BATCH_STORAGE_KEY) || "[]");
+      const tbody = document.getElementById("logBody");
+      const archBody = document.getElementById("archiveBody");
+      if (!tbody) return;
+
+      const active = batches
+        .map((b, idx) => ({ b, idx }))
+        .filter(({ b }) => (b.status || "").toLowerCase() !== "archived");
+      const archived = batches
+        .filter((b) => (b.status || "").toLowerCase() === "archived");
+
+      if (!active.length) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;">No active batches logged yet.</td></tr>`;
+      } else {
+        tbody.innerHTML = active.map(({ b, idx }) => {
+          const countdown = computeCountdown(b.readyDate);
+          const isReady = countdown === "Ready!";
+          const rowClass = isReady ? ' class="ready-row"' : "";
+          const badge = isReady
+            ? `<span style="color:#16a34a;font-weight:600;">Ready to Archive</span>`
+            : escapeHtml(countdown);
+          return `
+            <tr${rowClass}>
+              <td>${escapeHtml(b.id)}</td>
+              <td>${escapeHtml(b.date)}</td>
+              <td>${escapeHtml(b.frag || b.fragrance)}</td>
+              <td>${escapeHtml(b.format)}</td>
+              <td class="num">${escapeHtml(b.ml)}</td>
+              <td class="num">${escapeHtml(b.conc)}</td>
+              <td>${escapeHtml(b.readyDate)}</td>
+              <td>${badge}</td>
+              <td>${escapeHtml(b.status || "Macerating")}</td>
+              <td>${escapeHtml(b.notes)}</td>
+              <td style="white-space:nowrap;">
+                <button type="button" class="btn btn-sm" data-archive-idx="${idx}">Archive</button>
+                <button type="button" class="btn btn-danger btn-sm" data-del-idx="${idx}">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      if (archBody) {
+        if (!archived.length) {
+          archBody.innerHTML = `<tr><td colspan="9" style="text-align:center;">No archived batches yet.</td></tr>`;
+        } else {
+          archBody.innerHTML = archived.map((b) => `
+            <tr>
+              <td>${escapeHtml(b.id)}</td>
+              <td>${escapeHtml(b.date)}</td>
+              <td>${escapeHtml(b.frag || b.fragrance)}</td>
+              <td>${escapeHtml(b.format)}</td>
+              <td class="num">${escapeHtml(b.ml)}</td>
+              <td class="num">${escapeHtml(b.conc)}</td>
+              <td>Archived</td>
+              <td>${escapeHtml(b.archivedAt ? b.archivedAt.slice(0, 10) : "—")}</td>
+              <td>${escapeHtml(b.notes)}</td>
+            </tr>
+          `).join("");
+        }
+      }
+    }
+
+    function handleSaveBatch(batch, deductions = []) {
+      const existing = JSON.parse(localStorage.getItem(BATCH_STORAGE_KEY) || "[]");
+      existing.unshift(batch);
+      localStorage.setItem(BATCH_STORAGE_KEY, JSON.stringify(existing));
+      renderBatchTable();
+      sendBatchSync(batch, deductions);
+    }
+
+    function renderPrices() {
+      const frag = document.getElementById("priceFrag")?.value || "";
+      const bottle = Number(document.getElementById("pkgBottle")?.value || 0);
+      const sprayer = Number(document.getElementById("pkgSprayer")?.value || 0);
+      const label = Number(document.getElementById("pkgLabel")?.value || 0);
+      document.getElementById("pPkg").textContent = `$${(bottle + sprayer + label).toFixed(2)}`;
+      document.getElementById("pCount").textContent = String(FORMULA_DATA.filter(r => r[0] === frag).length);
+    }
+
+    function renderNotes() {
+      const notes = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || "[]");
+      const list = document.getElementById("notesList");
+      if (!list) return;
+      if (!notes.length) {
+        list.innerHTML = `<p class="footnote">No saved notes yet.</p>`;
+        return;
+      }
+      list.innerHTML = notes.map((n, idx) => `
+        <div class="note-item">
+          <div class="note-meta">
+            <span><strong>${escapeHtml(n.title || "Note")}</strong>${n.frag ? ` &bull; ${escapeHtml(n.frag)}` : ""} &bull; ${escapeHtml(n.date)}</span>
+            <button type="button" class="btn btn-danger btn-sm" data-del-note="${idx}">Delete</button>
+          </div>
+          <div>${escapeHtml(n.body).replace(/\n/g, "<br>")}</div>
+        </div>
+      `).join("");
+    }
+
+    function switchSection(val) {
+      const labels = {
+        calc: "Calculator",
+        inventory: "Formulas & Stock",
+        log: "Batch Log",
+        prices: "Prices & Cost Matrix",
+        notes: "Notes"
+      };
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`tab-${val}`)?.classList.add("active");
+      document.getElementById("activeSectionLabel").textContent = labels[val] || "Calculator";
+      document.getElementById("sideDrawer")?.classList.remove("open");
+      document.getElementById("drawerBackdrop")?.classList.remove("open");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Load cached Sheet recipes if present
+      try {
+        const cached = JSON.parse(localStorage.getItem(FORMULA_CACHE_KEY) || "null");
+        if (cached && Array.isArray(cached.rows) && cached.rows.length) {
+          FORMULA_DATA = cached.rows;
+        }
+      } catch (_) {
+        localStorage.removeItem(FORMULA_CACHE_KEY);
+      }
+
+      document.getElementById("logDate").value = new Date().toISOString().slice(0, 10);
+
+      populateFragranceSelects();
+      renderCalculator();
+      renderInventory();
+      renderBatchTable();
+      renderPrices();
+      renderNotes();
+
+      // Drawer toggle
+      const drawer = document.getElementById("sideDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      document.getElementById("menuToggle").addEventListener("click", () => {
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
+      });
+      const closeDrawer = () => {
+        drawer.classList.remove("open");
+        backdrop.classList.remove("open");
+      };
+      document.getElementById("menuClose").addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+
+      document.getElementById("navSelect").addEventListener("change", (e) => switchSection(e.target.value));
+
+      // Calculator listeners
+      document.getElementById("fragrance").addEventListener("change", renderCalculator);
+      document.getElementById("bottleSize").addEventListener("input", renderCalculator);
+      document.getElementById("format").addEventListener("change", renderCalculator);
+      document.getElementById("concentration").addEventListener("input", renderCalculator);
+      document.getElementById("fragSearch").addEventListener("input", (e) => {
+        populateFragranceSelects(e.target.value);
+        renderCalculator();
+      });
+
+      document.querySelectorAll("#sizePresets .chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll("#sizePresets .chip").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          document.getElementById("bottleSize").value = chip.dataset.ml;
+          renderCalculator();
+        });
+      });
+
+      document.querySelectorAll("#concPresets .chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll("#concPresets .chip").forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          document.getElementById("concentration").value = chip.dataset.conc;
+          renderCalculator();
+        });
+      });
+
+      // Inventory filter chips
+      document.addEventListener("click", (e) => {
+        const chip = e.target.closest("#invFilterChips .chip");
+        if (!chip) return;
+        document.querySelectorAll("#invFilterChips .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        invStatusFilter = chip.dataset.filter || "all";
+        renderInventory();
+      });
+
+      // Log current batch from Calculator
+      document.getElementById("logBatchBtn").addEventListener("click", () => {
+        const frag = document.getElementById("fragrance").value;
+        const ml = Number(document.getElementById("bottleSize").value || 30);
+        const conc = Number(document.getElementById("concentration").value || 20);
+        const fmtKey = document.getElementById("format").value;
+        const fmt = FORMAT_CONFIG[fmtKey] || FORMAT_CONFIG.EDP;
+        const date = new Date().toISOString().slice(0, 10);
+        const steepDays = 14;
+        const totalBatchG = ml * fmt.density;
+        const targetOilG = fmtKey === "MOTHER" ? totalBatchG : totalBatchG * (conc / 100);
+        const carrierAddedG = fmtKey === "MOTHER" ? 0 : Math.max(0, totalBatchG - targetOilG);
+
+        const items = FORMULA_DATA.filter(r => r[0] === frag);
+        const totalPct = items.reduce((a, r) => a + (Number(r[2]) || 0), 0) || 100;
+        const deductions = items.map(r => ({
+          name: r[1],
+          grams: Number((targetOilG * ((Number(r[2]) || 0) / totalPct)).toFixed(3))
+        }));
+
+        handleSaveBatch({
+          id: `B-${Date.now().toString().slice(-5)}`,
+          date,
+          frag,
+          format: fmt.label,
+          ml,
+          conc,
+          targetOilG: Number(targetOilG.toFixed(2)),
+          carrierAddedG: Number(carrierAddedG.toFixed(2)),
+          totalBatchG: Number(totalBatchG.toFixed(2)),
+          steepDays,
+          readyDate: computeReadyDate(date, steepDays),
+          status: "Macerating",
+          notes: "Logged from Calculator"
+        }, deductions);
+
+        document.getElementById("navSelect").value = "log";
+        switchSection("log");
+      });
+
+      // Manual batch log form
+      document.getElementById("addLogBtn").addEventListener("click", () => {
+        const date = document.getElementById("logDate").value || new Date().toISOString().slice(0, 10);
+        const steepDays = Number(document.getElementById("logSteep").value || 14);
+        handleSaveBatch({
+          id: `B-${Date.now().toString().slice(-5)}`,
+          date,
+          frag: document.getElementById("logFrag").value,
+          format: document.getElementById("logFormat").value,
+          ml: Number(document.getElementById("logSize").value || 30),
+          conc: Number(document.getElementById("logConc").value || 20),
+          steepDays,
+          readyDate: computeReadyDate(date, steepDays),
+          status: "Macerating",
+          notes: document.getElementById("logNotes").value.trim()
+        });
+        document.getElementById("logNotes").value = "";
+      });
+
+      // Delete or archive batch
+      document.getElementById("logBody").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del-idx]");
+        if (btn) {
+          const batches = JSON.parse(localStorage.getItem(BATCH_STORAGE_KEY) || "[]");
+          batches.splice(Number(btn.dataset.delIdx), 1);
+          localStorage.setItem(BATCH_STORAGE_KEY, JSON.stringify(batches));
+          renderBatchTable();
+          return;
+        }
+        const archBtn = e.target.closest("[data-archive-idx]");
+        if (archBtn) {
+          const batches = JSON.parse(localStorage.getItem(BATCH_STORAGE_KEY) || "[]");
+          const idx = Number(archBtn.dataset.archiveIdx);
+          const batch = batches[idx];
+          if (!batch) return;
+          archBtn.disabled = true;
+          archBtn.textContent = "Archiving...";
+          archiveBatchSync(batch.id).then((res) => {
+            if (res && res.ok) {
+              batch.status = "Archived";
+              batch.archivedAt = res.archive?.archivedAt || new Date().toISOString();
+              localStorage.setItem(BATCH_STORAGE_KEY, JSON.stringify(batches));
+            }
+            renderBatchTable();
+          });
+        }
+      });
+
+      // Prices listeners
+      ["priceFrag", "pkgBottle", "pkgSprayer", "pkgLabel"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderPrices);
+        document.getElementById(id).addEventListener("change", renderPrices);
+      });
+
+      // Notes listeners
+      document.getElementById("saveNoteBtn").addEventListener("click", () => {
+        const body = document.getElementById("noteBody").value.trim();
+        if (!body) return;
+        const notes = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || "[]");
+        notes.unshift({
+          title: document.getElementById("noteTitle").value.trim(),
+          frag: document.getElementById("noteFrag").value,
+          body,
+          date: new Date().toISOString().slice(0, 10)
+        });
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
+        document.getElementById("noteTitle").value = "";
+        document.getElementById("noteBody").value = "";
+        renderNotes();
+      });
+      document.getElementById("clearScratchBtn").addEventListener("click", () => {
+        document.getElementById("noteTitle").value = "";
+        document.getElementById("noteBody").value = "";
+      });
+      document.getElementById("notesList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del-note]");
+        if (!btn) return;
+        const notes = JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || "[]");
+        notes.splice(Number(btn.dataset.delNote), 1);
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      });
+
+      // Export / Import
+      document.getElementById("exportAllBtn").addEventListener("click", () => {
+        const dump = {
+          batches: JSON.parse(localStorage.getItem(BATCH_STORAGE_KEY) || "[]"),
+          notes: JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || "[]"),
+          formulas: FORMULA_DATA
+        };
+        const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `perfumery-lab-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+      });
+      document.getElementById("importAllBtn").addEventListener("click", () => {
+        document.getElementById("importFileInput").click();
+      });
+      document.getElementById("importFileInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (Array.isArray(parsed.batches)) localStorage.setItem(BATCH_STORAGE_KEY, JSON.stringify(parsed.batches));
+            if (Array.isArray(parsed.notes)) localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(parsed.notes));
+            if (Array.isArray(parsed.formulas) && parsed.formulas.length) {
+              localStorage.setItem(FORMULA_CACHE_KEY, JSON.stringify({ rows: parsed.formulas }));
+              applyFormulaRows(parsed.formulas);
+            }
+            renderBatchTable();
+            renderNotes();
+            setSyncStatus("Backup imported");
+          } catch (_) {
+            setSyncStatus("Invalid backup JSON");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Auto-sync on load
+      syncRecipesFromSheet({ manual: false });
+    });
+  </script>
+  <script>
+    (function () {
+      const THEME_KEY = "perfumery_lab_theme";
+      const select = document.getElementById("themeSelect");
+      const saved = localStorage.getItem(THEME_KEY) || "nordic";
+      document.documentElement.setAttribute("data-theme", saved);
+      if (select) {
+        select.value = saved;
+        select.addEventListener("change", () => {
+          const val = select.value;
+          document.documentElement.setAttribute("data-theme", val);
+          try { localStorage.setItem(THEME_KEY, val); } catch (e) {}
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
